@@ -1,368 +1,248 @@
 <!DOCTYPE html>
-<!--
-  ALI AND SONS DISTRIBUTIONS - single-file website
-  1. Head: meta, fonts, all CSS      6. Pure Zafarani (Waqar Rice Mills)
-  2. Header and navigation           7. Why choose us
-  3. Hero with CSS 3D scene          8. Contact
-  4. About                           9. Footer
-  5. Products                        10. JavaScript
-  Images load from the images/ folder next to this file.
--->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ali and Sons Distributions — Food Distribution, Lahore</title>
-<meta name="description" content="Ali and Sons Distributions: premium basmati rice, ghee, spices and pulses distributed from Johar Town, Lahore.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ali & Sons Distributors | Pure Zafarani Basmati Rice, Daal, Spices & Desi Ghee</title>
+<meta name="description" content="Ali & Sons Distributors – authorised distributor of Pure Zafarani 1121 Sella and Steam Basmati Rice, premium daal, spices and khalis desi ghee across Pakistan.">
+<link rel="icon" href="our_logo.jpeg">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Mulish:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-  /* ===== 1. TOKENS ===== */
-  :root{--forest:#123D2C;--deep:#194A35;--cream:#F5F0E5;--white:#fff;--char:#202720;--gold:#B9A36A;
-  --disp:'Marcellus',Georgia,serif;--body:'Jost',system-ui,sans-serif;--r:36px;--curve:clamp(40px,6vw,90px)}
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth;overflow-x:hidden}
-  body{font:400 1.08rem/1.75 var(--body);color:var(--char);background:var(--cream);overflow-x:hidden}
-  img{max-width:100%;display:block}
-  a{color:inherit;text-decoration:none}
-  h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.05;letter-spacing:.005em;overflow-wrap:break-word}
-  h1{font-size:clamp(2.6rem,6.4vw,6rem)}
-  h2{font-size:clamp(2.1rem,4.6vw,4rem);margin-bottom:1.4rem}
-  h3{font-size:clamp(1.8rem,3.2vw,2.8rem);margin-bottom:.8rem}
-  p{max-width:56ch}
-  .center{text-align:center}.center+*{margin-inline:auto}
+:root{--maroon:#5A0F14;--wine:#7E1A1F;--gold:#C9962B;--goldl:#E8C46A;--green:#0E4A2A;--bg:#FFFDF8;--surface:#F6EFE0;--text:#2A1A12;--muted:#6B5A4E;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#1A1210;--surface:#251a16;--text:#F3E9D8;--muted:#BFAE9A;color-scheme:dark}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Mulish,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.15}
+a{color:inherit}
+.wrap{max-width:1180px;margin:auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--goldl);outline-offset:3px}
 
-  /* ===== 2. SECTIONS (curved, overlapping edges) ===== */
-  section{position:relative;padding:clamp(5rem,10vw,9rem) clamp(1.25rem,6vw,6rem)}
-  main>section+section{margin-top:calc(var(--curve)*-1);border-radius:var(--curve) var(--curve) 0 0}
-  main>section:nth-child(1){z-index:1}main>section:nth-child(2){z-index:2}main>section:nth-child(3){z-index:3}main>section:nth-child(4){z-index:4}main>section:nth-child(5){z-index:5}main>section:nth-child(6){z-index:6}
-  .dark{background:var(--forest);color:var(--cream)}
-  .products,.why{background:var(--deep);color:var(--cream)}
-  .light{background:var(--cream)}
-  .inner{max-width:1240px;margin:auto}
+/* Header */
+header{position:sticky;top:0;z-index:50;background:rgba(90,15,20,.96);backdrop-filter:blur(8px);border-bottom:2px solid var(--gold)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:74px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
+.brand img{width:50px;height:50px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+.brand b{font-family:Cinzel,serif;font-size:1.1rem;display:block}
+.brand small{color:var(--goldl);font-size:.75rem;letter-spacing:.08em}
+nav ul{display:flex;gap:28px;list-style:none}
+nav a{color:#fff;text-decoration:none;font-weight:600;font-size:.95rem}
+nav a:hover{color:var(--goldl)}
+.btn{display:inline-block;padding:13px 26px;border-radius:40px;font-weight:800;text-decoration:none;border:2px solid var(--gold);transition:.2s}
+.btn-gold{background:linear-gradient(180deg,var(--goldl),var(--gold));color:var(--maroon)}
+.btn-gold:hover{filter:brightness(1.08)}
+.btn-line{color:#fff}
+.btn-line:hover{background:var(--gold);color:var(--maroon)}
+.menu{display:none;background:none;border:0;color:#fff;font-size:1.8rem;cursor:pointer}
 
-  /* ===== 3. NAV ===== */
-  .nav{position:fixed;top:1rem;left:50%;translate:-50% 0;z-index:50;width:min(1200px,calc(100% - 2rem));display:flex;align-items:center;justify-content:space-between;padding:.55rem .6rem .55rem .7rem;border-radius:999px;transition:background .4s,box-shadow .4s}
-  .nav.solid{background:rgba(18,61,44,.88);backdrop-filter:blur(12px);box-shadow:0 12px 40px rgba(0,0,0,.2)}
-  .brand{display:flex;align-items:center;gap:.7rem;color:var(--cream);font-family:var(--disp);font-size:1.15rem}
-  .brand img,.brand .ph{width:44px;height:44px;min-height:0;object-fit:cover;border-radius:50%;background:var(--cream);padding:0;font-size:.7rem}
-  .links{display:flex;gap:.3rem}
-  .links a{color:var(--cream);font-size:.95rem;padding:.55rem 1.1rem;border-radius:999px;transition:background .3s,color .3s}
-  .links a:hover{background:rgba(245,240,229,.1)}
-  .links a.active{background:var(--cream);color:var(--forest)}
-  .burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer}
-  .burger i{display:block;height:2px;background:var(--cream);margin:7px 10px;border-radius:2px;transition:transform .3s}
-  .burger[aria-expanded=true] i:first-child{transform:translateY(4.5px) rotate(45deg)}
-  .burger[aria-expanded=true] i:last-child{transform:translateY(-4.5px) rotate(-45deg)}
+/* Hero */
+.hero{background:radial-gradient(circle at 70% 40%,#8f2027 0,var(--maroon) 55%,#3a080c 100%);color:#fff;overflow:hidden;position:relative}
+.hero::before{content:"";position:absolute;inset:0;opacity:.08;background-image:repeating-linear-gradient(45deg,var(--goldl) 0 1px,transparent 1px 22px),repeating-linear-gradient(-45deg,var(--goldl) 0 1px,transparent 1px 22px)}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:30px;padding-top:70px;padding-bottom:70px;position:relative}
+.hero .mills{width:230px;margin-bottom:22px;filter:drop-shadow(0 8px 20px rgba(0,0,0,.4))}
+.hero h1{font-size:clamp(2.1rem,4.6vw,3.6rem);color:var(--goldl);margin-bottom:18px}
+.hero p{font-size:1.1rem;color:#f1e2cf;max-width:520px;margin-bottom:30px}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap}
+.bags{position:relative;height:500px}
+.bags img{position:absolute;width:56%;bottom:0;filter:drop-shadow(0 25px 30px rgba(0,0,0,.5));transition:transform .4s}
+.bags .b1{left:0;transform:rotate(-9deg) scale(.9)}
+.bags .b3{right:0;transform:rotate(9deg) scale(.9)}
+.bags .b2{left:22%;z-index:2}
+.bags:hover .b2{transform:translateY(-10px)}
+.urdu{font-family:"Noto Nastaliq Urdu",serif;color:var(--goldl);font-size:1.2rem;margin-bottom:8px;direction:rtl}
 
-  /* ===== 4. BUTTONS ===== */
-  .btns{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
-  .btn{padding:.95rem 1.9rem;border-radius:999px;font-weight:500;font-size:.98rem;transition:transform .3s,background .3s,color .3s,box-shadow .3s}
-  .btn:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.18)}
-  .btn.gold{background:var(--gold);color:var(--forest)}
-  .btn.green{background:var(--forest);color:var(--cream)}
-  .btn.line{border:1.5px solid currentColor}
-  .btn.line:hover{background:var(--cream);color:var(--forest)}
-  .btn.dk{color:var(--forest)}.btn.dk:hover{background:var(--forest);color:var(--cream)}
-  :focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:999px}
+/* Trust strip */
+.strip{background:var(--gold);color:var(--maroon);font-weight:800}
+.strip .wrap{display:flex;justify-content:space-around;flex-wrap:wrap;gap:12px;padding:16px 20px;text-align:center}
 
-  /* ===== 5. HERO ===== */
-  .hero{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:2rem;padding-top:8rem;overflow:hidden;
-  background:radial-gradient(ellipse 60% 70% at 78% 50%,var(--deep),var(--forest) 70%)}
-  .hero p{margin-top:1.4rem;font-size:1.18rem;opacity:.85}
-  .stage{perspective:1400px;height:min(68vh,600px);min-width:0}
-  .scene{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .25s ease-out}
-  .cube{position:absolute;left:50%;top:50%;width:230px;height:230px;margin:-115px;transform-style:preserve-3d;animation:spin 26s linear infinite}
-  .cube b{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(185,163,106,.6)}
-  .f1{transform:rotateY(0)}.f2{transform:rotateY(30deg)}.f3{transform:rotateY(60deg)}.f4{transform:rotateY(90deg)}.f5{transform:rotateY(120deg)}.f6{transform:rotateY(150deg)}
-  .cube::after{content:"";position:absolute;inset:30%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fffaf0,var(--gold) 70%);box-shadow:0 0 60px rgba(185,163,106,.5)}
-  @keyframes spin{from{transform:rotateX(-14deg) rotateY(0)}to{transform:rotateX(-14deg) rotateY(360deg)}}
-  .ring{position:absolute;left:50%;top:50%;border-radius:50%;border:1px solid rgba(245,240,229,.16)}
-  .r1{width:460px;height:460px;margin:-230px;transform:rotateX(74deg);animation:ring 34s linear infinite}
-  .r2{width:340px;height:340px;margin:-170px;border-color:rgba(185,163,106,.4);transform:rotateX(74deg);animation:ring 44s linear infinite reverse}
-  @keyframes ring{from{transform:rotateX(74deg) rotateZ(0)}to{transform:rotateX(74deg) rotateZ(360deg)}}
-  .plate{position:absolute;width:clamp(110px,12vw,150px);aspect-ratio:3/4;background:var(--cream);padding:12px;border-radius:999px 999px 28px 28px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.4);animation:float 7s ease-in-out infinite}
-  .plate img,.plate .ph{width:100%;height:100%;object-fit:contain;border-radius:999px 999px 20px 20px}
-  .p1{left:4%;top:10%;transform:translateZ(120px) rotateY(16deg)}
-  .p2{right:4%;top:4%;transform:translateZ(60px) rotateY(-18deg);animation-delay:-2s}
-  .p3{right:16%;bottom:4%;transform:translateZ(170px) rotateY(-8deg);animation-delay:-4s}
-  @keyframes float{50%{translate:0 -16px}}
-  .grain{position:absolute;width:11px;height:44px;border-radius:50%;background:linear-gradient(160deg,#fffdf6,#e3d7b9);box-shadow:0 8px 16px rgba(0,0,0,.25);animation:drift 9s ease-in-out infinite}
-  .g1{left:30%;top:8%;transform:translateZ(220px) rotate(30deg)}.g2{left:60%;top:72%;transform:translateZ(240px) rotate(-40deg);animation-delay:-3s}.g3{left:12%;bottom:14%;transform:translateZ(90px) rotate(70deg);animation-delay:-5s}.g4{right:6%;top:46%;transform:translateZ(150px) rotate(12deg);animation-delay:-7s}
-  @keyframes drift{50%{translate:0 -22px}}
-  .scroll-cue{position:absolute;bottom:calc(var(--curve) + 1.5rem);left:50%;width:26px;height:42px;margin-left:-13px;border:1.5px solid rgba(245,240,229,.4);border-radius:999px}
-  .scroll-cue::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:4px;background:var(--gold);animation:cue 2s infinite}
-  @keyframes cue{to{translate:0 14px;opacity:0}}
+/* Sections */
+section{padding:90px 0}
+.head{text-align:center;max-width:640px;margin:0 auto 50px}
+.head h2{font-size:clamp(1.8rem,3.5vw,2.6rem);color:var(--wine);margin-bottom:12px}
+@media (prefers-color-scheme:dark){.head h2{color:var(--goldl)}}
+.head p{color:var(--muted)}
 
-  /* ===== 6. REVEALS ===== */
-  .split .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.06em}
-  .split .w>span{display:inline-block;transform:translateY(105%) rotateX(-60deg);transform-origin:bottom;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
-  .split.in .w>span{transform:none}
-  .reveal{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
-  .reveal.in{opacity:1;transform:none}
-  .tilt{transform-style:preserve-3d;transition:transform .5s ease-out}
+/* Rice range */
+.rice{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.rcard{border-radius:22px;padding:24px 22px 28px;text-align:center;color:#fff;position:relative;overflow:hidden}
+.rcard img{height:300px;margin:-10px auto 6px;object-fit:contain;transform:scale(1.25)}
+.rcard h3{font-size:1.3rem;margin-bottom:6px}
+.rcard .tag{display:inline-block;background:rgba(0,0,0,.25);border-radius:20px;padding:4px 14px;font-size:.8rem;font-weight:800;margin-bottom:10px}
+.rcard p{font-size:.93rem;opacity:.92}
+.y{background:linear-gradient(160deg,#d9b21c,#9a7a0e)}
+.r{background:linear-gradient(160deg,#b3141c,#5A0F14)}
+.s{background:linear-gradient(160deg,#9aa0a8,#454b53)}
+.sizes{margin-top:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.sizes span{border:1px solid rgba(255,255,255,.6);border-radius:14px;padding:2px 10px;font-size:.78rem}
 
-  /* ===== 7. ABOUT ===== */
-  .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(2rem,6vw,6rem);align-items:center}
-  .about p+p{margin-top:1rem}
-  .about-art{position:relative;perspective:1000px;max-width:440px;width:100%;margin:auto}
-  .frame{position:relative;z-index:2;aspect-ratio:4/5;display:grid;place-items:center;background:var(--white);padding:2.5rem;border-radius:999px 999px var(--r) var(--r);box-shadow:0 40px 80px rgba(18,61,44,.18);transform:translateZ(40px)}
-  .frame img{max-height:100%;object-fit:contain}
-  .shadow-card{position:absolute;inset:6% -7% -6% 7%;z-index:1;border-radius:999px 999px var(--r) var(--r);background:var(--forest)}
+/* Other products */
+.alt{background:var(--surface)}
+.more{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.mcard{background:var(--bg);border-radius:18px;overflow:hidden;border:1px solid rgba(201,150,43,.35)}
+.mcard .pic{height:260px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,#fff6e2,#ead9b8)}
+.mcard .pic img{max-height:100%;object-fit:contain}
+.mcard .pic.cover img{width:100%;height:100%;object-fit:cover}
+.mcard .txt{padding:22px}
+.mcard h3{font-size:1.2rem;color:var(--wine);margin-bottom:6px}
+@media (prefers-color-scheme:dark){.mcard h3{color:var(--goldl)}}
+.mcard p{color:var(--muted);font-size:.95rem}
 
-  /* ===== 8. PRODUCTS ===== */
-  .prod{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(2rem,6vw,6rem);align-items:center;margin:clamp(4rem,8vw,7rem) auto 0;max-width:1200px;perspective:1200px}
-  .prod.alt .prod-img{order:2}
-  .prod-img{position:relative;aspect-ratio:1;max-width:520px;width:100%;margin:auto;padding:clamp(2rem,5vw,4rem);border-radius:50%;background:radial-gradient(circle at 40% 35%,#fffdf7,var(--cream) 60%,#e8dfc9);box-shadow:0 50px 90px rgba(0,0,0,.35)}
-  .prod-img::after{content:"";position:absolute;inset:-18px;border-radius:50%;border:1px dashed rgba(185,163,106,.6);transform:translateZ(-40px);animation:ring2 60s linear infinite;pointer-events:none}
-  @keyframes ring2{to{rotate:360deg}}
-  .prod-img img,.prod-img .ph{width:100%;height:100%;object-fit:contain;border-radius:50%;transform:translateZ(50px)}
-  .prod-copy p{opacity:.82}
+/* Why */
+.why{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.why img{border-radius:24px;background:#fbf6ea;padding:30px}
+.why h2{font-size:clamp(1.8rem,3.5vw,2.5rem);color:var(--green);margin-bottom:16px}
+@media (prefers-color-scheme:dark){.why h2{color:var(--goldl)}}
+.why ul{list-style:none;margin-top:18px}
+.why li{padding:12px 0 12px 34px;position:relative;border-bottom:1px dashed rgba(201,150,43,.4)}
+.why li::before{content:"✓";position:absolute;left:0;top:10px;width:24px;height:24px;border-radius:50%;background:var(--green);color:#fff;text-align:center;font-size:.8rem;line-height:24px}
 
-  /* ===== 9. PURE ZAFARANI ===== */
-  .zaf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,6vw,6rem);align-items:center;overflow:hidden}
-  .brandname{font-family:var(--disp);color:var(--gold);font-size:1.5rem;margin-bottom:.4rem}
-  .claims{list-style:none;margin:1.6rem 0;display:flex;flex-wrap:wrap;gap:.6rem}
-  .claims li{padding:.6rem 1.2rem;border-radius:999px;background:var(--white);border:1px solid rgba(185,163,106,.5);font-weight:500;font-size:.95rem}
-  .mill{display:flex;align-items:center;gap:1rem;font-size:.92rem}
-  .mill img,.mill .ph{width:84px;height:84px;min-height:0;flex:none;object-fit:contain;background:var(--white);border-radius:50%;padding:8px;font-size:.6rem}
-  .zaf-art{position:relative;perspective:1200px;min-height:clamp(420px,55vw,600px);display:grid;place-items:center}
-  .pedestal{position:relative;width:min(100%,340px);transform-style:preserve-3d}
-  .bag{position:relative;z-index:2;aspect-ratio:4/5;border-radius:999px 999px var(--r) var(--r);overflow:hidden;transform:translateZ(60px);box-shadow:0 50px 80px rgba(18,61,44,.35);animation:float 8s ease-in-out infinite}
-  .bag img,.bag .ph{width:100%;height:100%;object-fit:cover}
-  .disc{position:absolute;left:-15%;right:-15%;bottom:-70px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(185,163,106,.5),transparent 65%);transform:rotateX(80deg)}
-  .g5{left:8%;top:18%;transform:rotate(-25deg)}.g6{right:10%;top:30%;transform:rotate(40deg);animation-delay:-3s}.g7{left:18%;bottom:14%;transform:rotate(80deg);animation-delay:-6s}
+/* Dealer CTA */
+.dealer{background:var(--green);color:#fff;text-align:center;border-radius:28px;padding:60px 30px;border:3px solid var(--gold)}
+.dealer h2{color:var(--goldl);font-size:clamp(1.7rem,3.4vw,2.4rem);margin-bottom:12px}
+.dealer p{max-width:560px;margin:0 auto 28px;color:#e2efe6}
 
-  /* ===== 10. WHY US ===== */
-  .statements{max-width:980px;margin:3rem auto 0;display:grid;gap:1rem;perspective:900px}
-  .statements p{max-width:none;font-family:var(--disp);font-size:clamp(1.4rem,3.4vw,2.6rem);padding:1.3rem 2rem;border-radius:999px;border:1px solid rgba(185,163,106,.35);transition:background .4s,color .4s,opacity .9s,transform .9s}
-  .statements p.reveal{transform:rotateX(-50deg) translateY(30px)}
-  .statements p.in{transform:none}
-  .statements p:hover{background:var(--cream);color:var(--forest)}
+/* Contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.info div{margin-bottom:18px}
+.info b{display:block;color:var(--gold)}
+form{display:grid;gap:14px}
+input,select,textarea{width:100%;padding:14px;border-radius:12px;border:1px solid rgba(201,150,43,.5);background:var(--bg);color:var(--text);font:inherit}
+form .btn{border:0;cursor:pointer;font-size:1rem}
+#msg{color:var(--green);font-weight:700}
 
-  /* ===== 11. CONTACT ===== */
-  .contact{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:3rem;align-items:center;perspective:1200px;padding-bottom:calc(clamp(5rem,10vw,9rem) + var(--curve))}
-  .card{background:var(--forest);color:var(--cream);padding:clamp(2rem,4vw,3.5rem);display:grid;gap:.3rem;border-radius:var(--r);box-shadow:0 40px 80px rgba(18,61,44,.3)}
-  .card strong{font-family:var(--disp);font-weight:400;font-size:1.5rem}
-  .phone{font-family:var(--disp);font-size:clamp(2rem,4vw,2.8rem);color:var(--gold);margin-top:.6rem}
-  .card .btn.line{color:var(--cream)}.card .btn.line:hover{color:var(--forest)}
+footer{background:#2a0608;color:#d9c7b0;padding:40px 0 30px;text-align:center;font-size:.9rem}
+footer img{width:140px;margin:0 auto 14px}
+.wa{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));width:58px;height:58px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(0,0,0,.3);z-index:60}
 
-  /* ===== 12. FOOTER ===== */
-  footer{position:relative;z-index:7;margin-top:calc(var(--curve)*-1);border-radius:var(--curve) var(--curve) 0 0;background:var(--char);color:var(--cream);padding:3.5rem clamp(1.25rem,6vw,6rem);display:flex;flex-wrap:wrap;gap:1.5rem 3rem;align-items:center;font-size:.92rem}
-  footer img,footer .ph{width:56px;height:56px;min-height:0;object-fit:cover;border-radius:50%;background:var(--cream);font-size:.7rem;padding:0}
-  footer a{color:var(--gold);margin-right:1.2rem}
-
-  /* ===== 13. IMAGE PLACEHOLDER ===== */
-  .ph{display:grid;place-items:center;width:100%;height:100%;min-height:80px;padding:1rem;text-align:center;font-family:var(--disp);font-size:1rem;color:var(--forest);background:radial-gradient(circle at 50% 40%,#fffdf7,#efe6d2)}
-
-  /* ===== 14. RESPONSIVE ===== */
-  @media (max-width:960px){
-    .hero,.about,.prod,.zaf,.contact{grid-template-columns:minmax(0,1fr)}
-    .prod.alt .prod-img{order:0}
-    .stage{height:400px}
-    .cube{width:160px;height:160px;margin:-80px}
-    .r1{width:320px;height:320px;margin:-160px}.r2{width:240px;height:240px;margin:-120px}
-    .prod-img{max-width:400px}
-  }
-  @media (max-width:760px){
-    .burger{display:block}
-    .links{position:fixed;top:calc(100% + .6rem);left:0;right:0;flex-direction:column;gap:.3rem;padding:1rem;border-radius:28px;background:var(--forest);box-shadow:0 20px 50px rgba(0,0,0,.3);opacity:0;visibility:hidden;translate:0 -10px;transition:opacity .3s,translate .3s,visibility .3s}
-    .links.open{opacity:1;visibility:visible;translate:0}
-    .links a{font-family:var(--disp);font-size:1.4rem;text-align:center}
-    .ring,.grain{display:none}
-    .statements p{padding:1rem 1.4rem;border-radius:28px}
-  }
-  @media (prefers-reduced-motion:reduce){
-    *,*::before,*::after{animation:none!important;transition:none!important}
-    html{scroll-behavior:auto}
-    .reveal,.split .w>span,.statements p.reveal{opacity:1;transform:none}
-  }
+@media (max-width:900px){
+ nav ul{display:none;position:absolute;top:74px;left:0;right:0;background:var(--maroon);flex-direction:column;padding:20px;gap:16px}
+ nav ul.open{display:flex}
+ .menu{display:block}
+ .hero .wrap,.why,.contact{grid-template-columns:1fr}
+ .bags{height:380px}
+ .rice,.more{grid-template-columns:1fr}
+ .nav .btn{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<!-- ========== 2. HEADER / NAVIGATION ========== -->
-<header class="nav" id="nav">
-  <a href="#home" class="brand"><img src="images/our-logo.jpeg" alt="Ali and Sons Distributions logo" data-ph="A&amp;S"><span>Ali and Sons</span></a>
-  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
-  <nav class="links" id="links">
-    <a href="#about">About</a><a href="#products">Products</a><a href="#zafarani">Pure Zafarani</a><a href="#why">Why us</a><a href="#contact">Contact</a>
-  </nav>
+
+<header>
+ <div class="wrap nav">
+  <a href="#home" class="brand"><img src="our_logo.jpeg" alt="Ali & Sons logo"><span><b>Ali & Sons</b><small>DISTRIBUTORS</small></span></a>
+  <nav><ul id="menu">
+   <li><a href="#rice">Basmati Rice</a></li>
+   <li><a href="#products">Daal, Spices & Ghee</a></li>
+   <li><a href="#about">About</a></li>
+   <li><a href="#contact">Contact</a></li>
+  </ul></nav>
+  <a href="#dealer" class="btn btn-gold">Become a dealer</a>
+  <button class="menu" aria-label="Open menu" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
+ </div>
 </header>
 
-<main>
-<!-- ========== 3. HERO ========== -->
-<section class="hero dark" id="home">
-  <div class="hero-copy">
-    <h1 class="split">Quality that<br>moves business.</h1>
-    <p class="reveal">Delivering quality food products with trust, consistency and commitment.</p>
-    <div class="btns reveal"><a href="#products" class="btn gold">Explore products</a><a href="#contact" class="btn line">Contact us</a></div>
+<main id="home">
+<section class="hero" style="padding:0">
+ <div class="wrap">
+  <div>
+   <img class="mills" src="mills_logo.webp" alt="Pure Zafarani">
+   <p class="urdu">معیار کی مہر</p>
+   <h1>Pakistan’s finest 1121 Basmati, aged to perfection</h1>
+   <p>Ali & Sons is the authorised distributor of Pure Zafarani – double extra long grain rice, premium daal, pure spices and khalis desi ghee, delivered to homes, shops and wholesalers.</p>
+   <div class="cta">
+    <a href="#rice" class="btn btn-gold">Explore our rice</a>
+    <a href="#contact" class="btn btn-line">Get bulk prices</a>
+   </div>
   </div>
-  <div class="stage" id="stage" aria-hidden="true">
-    <div class="scene" id="scene">
-      <div class="cube"><b class="f1"></b><b class="f2"></b><b class="f3"></b><b class="f4"></b><b class="f5"></b><b class="f6"></b></div>
-      <div class="ring r1"></div><div class="ring r2"></div>
-      <div class="plate p1"><img src="images/ghee.png" alt="" data-ph="Ghee"></div>
-      <div class="plate p2"><img src="images/masalay.jpeg" alt="" data-ph="Masala"></div>
-      <div class="plate p3"><img src="images/beans.png" alt="" data-ph="Pulses"></div>
-      <span class="grain g1"></span><span class="grain g2"></span><span class="grain g3"></span><span class="grain g4"></span>
-    </div>
+  <div class="bags" aria-hidden="true">
+   <img class="b1" src="yellow_bag.png" alt="">
+   <img class="b3" src="silver_bag.png" alt="">
+   <img class="b2" src="red_bag.png" alt="">
   </div>
-  <a href="#about" class="scroll-cue" aria-label="Scroll to about"></a>
+ </div>
 </section>
 
-<!-- ========== 4. ABOUT ========== -->
-<section class="about light" id="about">
-  <div class="about-art tilt reveal"><div class="frame"><img src="images/our-logo.jpeg" alt="Ali and Sons Distributions logo" data-ph="Ali and Sons"></div><div class="shadow-card"></div></div>
-  <div class="about-copy">
-    <h2 class="split">Built on quality.<br>Driven by trust.</h2>
-    <p class="reveal">Ali and Sons Distributions is a food distribution business in Johar Town, Lahore. We supply retailers, wholesalers and business partners with dependable staples — premium basmati rice, ghee, spices and pulses — sourced carefully and delivered on time.</p>
-    <p class="reveal">Our work is simple: carry good products, keep stock moving, and be the supplier our partners can count on every week.</p>
+<div class="strip"><div class="wrap">
+ <span>Double extra long grain</span><span>Naturally aromatic</span><span>Seal of premium quality</span><span>Nationwide supply</span>
+</div></div>
+
+<section id="rice">
+ <div class="wrap">
+  <div class="head"><h2>The Pure Zafarani rice range</h2><p>Three grades of 1121 Basmati – one for every kitchen, from daily meals to wedding biryani.</p></div>
+  <div class="rice">
+   <article class="rcard y"><img src="yellow_bag.png" alt="Pure Zafarani 1121 Sella Basmati Rice yellow bag"><span class="tag">Sella</span><h3>1121 Sella Basmati</h3><p>Parboiled golden grains that stay separate and fluffy – ideal for biryani, pulao and catering.</p><div class="sizes"><span>5 kg</span><span>10 kg</span><span>25 kg</span></div></article>
+   <article class="rcard r"><img src="red_bag.png" alt="Pure Zafarani 1121 Steam Rice Everyday red bag"><span class="tag">Everyday</span><h3>1121 Steam Rice</h3><p>Long, aromatic steamed grains at a great price for daily family cooking.</p><div class="sizes"><span>5 kg</span><span>10 kg</span><span>25 kg</span></div></article>
+   <article class="rcard s"><img src="silver_bag.png" alt="Pure Zafarani 1121 Steam Rice Platinum silver bag"><span class="tag">Platinum</span><h3>1121 Steam Rice</h3><p>Our top grade – carefully aged, hand-selected grains for special occasions.</p><div class="sizes"><span>5 kg</span><span>10 kg</span><span>25 kg</span></div></article>
   </div>
+ </div>
 </section>
 
-<!-- ========== 5. PRODUCTS ========== -->
-<section class="products dark" id="products">
-  <h2 class="split center">Our products</h2>
-  <article class="prod reveal">
-    <div class="prod-img tilt"><img src="images/rice-product-placeholder.png" alt="Premium basmati rice" data-ph="Basmati rice"></div>
-    <div class="prod-copy"><h3>Premium Basmati Rice</h3><p>Long, aromatic grains from Pure Zafarani, milled by Waqar Rice Mills — for homes, restaurants and caterers.</p></div>
-  </article>
-  <article class="prod alt reveal">
-    <div class="prod-img tilt"><img src="images/ghee.png" alt="Ghee product packaging" data-ph="Ghee"></div>
-    <div class="prod-copy"><h3>Quality Ghee</h3><p>Rich, consistent ghee for everyday cooking and commercial kitchens, supplied in reliable volumes.</p></div>
-  </article>
-  <article class="prod reveal">
-    <div class="prod-img tilt"><img src="images/masalay.jpeg" alt="Spices and masala packaging" data-ph="Masalay"></div>
-    <div class="prod-copy"><h3>Spices &amp; Masalas</h3><p>Ready blends and core spices that bring familiar flavour to every pot.</p></div>
-  </article>
-  <article class="prod alt reveal">
-    <div class="prod-img tilt"><img src="images/beans.png" alt="Pulses and lentils packaging" data-ph="Pulses"></div>
-    <div class="prod-copy"><h3>Pulses &amp; Lentils</h3><p>Clean, well-graded daal and beans — pantry essentials stocked year-round.</p></div>
-  </article>
+<section id="products" class="alt">
+ <div class="wrap">
+  <div class="head"><h2>More from Pure Zafarani</h2><p>The same promise of purity, now across your whole kitchen.</p></div>
+  <div class="more">
+   <article class="mcard"><div class="pic"><img src="beans.png" alt="Pure Zafarani premium quality daalain 25 kg bag"></div><div class="txt"><h3>Premium Daal (دالیں)</h3><p>Chana, masoor, moong, mash, lobia and rajma – cleaned, sorted and packed in 25 kg bags.</p></div></article>
+   <article class="mcard"><div class="pic cover"><img src="masalay.jpeg" alt="Pure Zafarani pure natural spices carton"></div><div class="txt"><h3>Pure Natural Spices</h3><p>Zeera, dar cheeni, elaichi, laung, kali mirch, jaifal, javitri and tez patta – whole and aromatic.</p></div></article>
+   <article class="mcard"><div class="pic"><img src="ghee.png" alt="Pure Zafarani Khalis Desi Ghee tin"></div><div class="txt"><h3>Khalis Desi Ghee</h3><p>A legacy of purity – rich, traditional desi ghee for parathas, halwa and everyday tarka.</p></div></article>
+  </div>
+ </div>
 </section>
 
-<!-- ========== 6. PURE ZAFARANI ========== -->
-<section class="zaf light" id="zafarani">
-  <div class="zaf-copy">
-    <p class="brandname reveal">Pure Zafarani</p>
-    <h2 class="split">The art of<br>premium basmati.</h2>
-    <p class="reveal">Premium Basmati Rice sourced from Waqar Rice Mills, Kamoke, District Gujranwala, Pakistan.</p>
-    <ul class="claims reveal"><li>Double Extra Long Grain Basmati Rice</li><li>Premium Basmati Rice</li><li>Perfect for Biryani</li></ul>
-    <div class="mill reveal"><img src="images/mills-logo.webp" alt="Waqar Rice Mills logo" data-ph="Waqar Rice Mills"><span>Manufactured by Waqar Rice Mills.<br>Distributed by Ali and Sons Distributions.</span></div>
-    <div class="btns reveal"><a href="https://purezafarani.com" target="_blank" rel="noopener" class="btn green">Visit purezafarani.com</a><a href="https://waqarrice.com" target="_blank" rel="noopener" class="btn line dk">waqarrice.com</a></div>
+<section id="about">
+ <div class="wrap why">
+  <img src="our_logo.jpeg" alt="Ali & Sons Distributors">
+  <div>
+   <h2>Why shops and families choose Ali & Sons</h2>
+   <p>We bring Pure Zafarani products straight from the mills to your door, with honest weights and fair prices.</p>
+   <ul>
+    <li>100% genuine Pure Zafarani stock – sealed bags only</li>
+    <li>Wholesale rates for kiryana stores, hotels and caterers</li>
+    <li>Fast delivery across Lahore and all major cities</li>
+    <li>Net weight guaranteed when packed</li>
+   </ul>
   </div>
-  <div class="zaf-art" aria-hidden="true">
-    <div class="pedestal tilt"><div class="bag"><img src="images/pure-zafarani-product.png" alt="" data-ph="Pure Zafarani bag — photo coming soon"></div><div class="disc"></div></div>
-    <span class="grain g5"></span><span class="grain g6"></span><span class="grain g7"></span>
-  </div>
+ </div>
 </section>
 
-<!-- ========== 7. WHY CHOOSE US ========== -->
-<section class="why dark" id="why">
-  <h2 class="split center">More than distribution.<br>A commitment.</h2>
-  <div class="statements">
-    <p class="reveal">Quality-focused products</p>
-    <p class="reveal">Reliable supply</p>
-    <p class="reveal">Trusted business relationships</p>
-    <p class="reveal">Customer-centric service</p>
-  </div>
+<section id="dealer" style="padding-top:0">
+ <div class="wrap"><div class="dealer">
+  <h2>Become a Pure Zafarani dealer</h2>
+  <p>Grow your shop with a brand customers trust. Get dealer pricing, regular supply and marketing support.</p>
+  <a href="https://wa.me/923000000000" class="btn btn-gold">Message us on WhatsApp</a>
+ </div></div>
 </section>
 
-<!-- ========== 8. CONTACT ========== -->
-<section class="contact light" id="contact">
-  <h2 class="split">Let’s build something<br>reliable together.</h2>
-  <div class="card tilt reveal">
-    <strong>Ali and Sons Distributions</strong>
-    <span>Johar Town, Lahore, Pakistan</span>
-    <a href="tel:+923367435566" class="phone">0336 7435566</a>
-    <div class="btns"><a href="tel:+923367435566" class="btn green">Call us</a><a href="https://wa.me/923367435566" target="_blank" rel="noopener" class="btn line dk">WhatsApp us</a></div>
+<section id="contact" class="alt">
+ <div class="wrap">
+  <div class="head"><h2>Order or ask for a price list</h2><p>Tell us what you need and we’ll get back to you the same day.</p></div>
+  <div class="contact">
+   <div class="info">
+    <div><b>Phone / WhatsApp</b>0300-0000000</div>
+    <div><b>Email</b>info@aliandsons.pk</div>
+    <div><b>Address</b>Lahore, Punjab, Pakistan</div>
+    <div><b>Hours</b>Monday to Saturday, 9 am – 8 pm</div>
+   </div>
+   <form onsubmit="event.preventDefault();document.getElementById('msg').textContent='Thank you! We’ll contact you shortly.';this.reset()">
+    <input required placeholder="Your name" aria-label="Your name">
+    <input required type="tel" placeholder="Phone number" aria-label="Phone number">
+    <select aria-label="Product"><option>1121 Sella Basmati</option><option>1121 Steam – Everyday</option><option>1121 Steam – Platinum</option><option>Daal</option><option>Spices</option><option>Desi Ghee</option></select>
+    <textarea rows="4" placeholder="Quantity and city" aria-label="Message"></textarea>
+    <button class="btn btn-gold">Send enquiry</button>
+    <p id="msg" role="status"></p>
+   </form>
   </div>
+ </div>
 </section>
 </main>
 
-<!-- ========== 9. FOOTER ========== -->
-<footer class="foot">
-  <img src="images/our-logo.jpeg" alt="Ali and Sons Distributions logo" data-ph="A&amp;S">
-  <p>© <span id="yr"></span> Ali and Sons Distributions, Johar Town, Lahore</p>
-  <p><a href="https://purezafarani.com" target="_blank" rel="noopener">purezafarani.com</a> <a href="https://waqarrice.com" target="_blank" rel="noopener">waqarrice.com</a></p>
+<footer>
+ <img src="mills_logo.webp" alt="Pure Zafarani">
+ <p>© 2026 Ali & Sons Distributors – Authorised distributor of Pure Zafarani</p>
 </footer>
-<!-- ========== 10. JAVASCRIPT ========== -->
-<script>
-  (() => {
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const fine = matchMedia('(pointer: fine)').matches;
-    document.getElementById('yr').textContent = new Date().getFullYear();
 
-    // Placeholder instead of broken images
-    document.querySelectorAll('img[data-ph]').forEach(img => {
-      const swap = () => {
-        const d = document.createElement('div');
-        d.className = 'ph'; d.textContent = img.dataset.ph; d.setAttribute('role', 'img');
-        d.setAttribute('aria-label', img.alt || img.dataset.ph);
-        img.replaceWith(d);
-      };
-      if (img.complete && img.naturalWidth === 0) swap(); else img.addEventListener('error', swap);
-    });
+<a class="wa" href="https://wa.me/923000000000" aria-label="Chat on WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.2.1.7-.1 1.3z"/></svg></a>
 
-    // Split headlines into words for 3D reveal
-    document.querySelectorAll('.split').forEach(h => {
-      h.innerHTML = h.innerHTML.split(/(<br>)/).map(part => part === '<br>' ? part :
-        part.trim().split(/\s+/).map((w, i) => `<span class="w"><span style="transition-delay:${i * 70}ms">${w}</span></span>`).join(' ')
-      ).join('');
-    });
-
-    // Scroll reveals
-    const io = new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-    }), { threshold: .18 });
-    document.querySelectorAll('.reveal,.split').forEach((el, i) => {
-      if (el.parentElement.classList.contains('statements')) el.style.transitionDelay = (i % 4) * 120 + 'ms';
-      io.observe(el);
-    });
-
-    // Nav: solid on scroll, active section, mobile menu
-    const nav = document.getElementById('nav'), links = document.getElementById('links'), burger = document.getElementById('burger');
-    const navLinks = [...links.querySelectorAll('a')];
-    const setMenu = open => { links.classList.toggle('open', open); burger.setAttribute('aria-expanded', open);  };
-    burger.addEventListener('click', () => setMenu(!links.classList.contains('open')));
-    navLinks.forEach(a => a.addEventListener('click', () => setMenu(false)));
-    addEventListener('keydown', e => e.key === 'Escape' && setMenu(false));
-
-    const secIO = new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
-    }), { rootMargin: '-45% 0px -50% 0px' });
-    document.querySelectorAll('main section').forEach(s => secIO.observe(s));
-
-    // Parallax + nav state on scroll
-    const scene = document.getElementById('scene'), stage = document.getElementById('stage');
-    let mx = 0, my = 0, sy = 0, ticking = false;
-    const render = () => {
-      ticking = false;
-      nav.classList.toggle('solid', scrollY > 40);
-      if (!reduce) scene.style.transform = `translateY(${sy * .25}px) rotateX(${-my * 14}deg) rotateY(${mx * 18}deg)`;
-    };
-    const queue = () => { if (!ticking) { ticking = true; requestAnimationFrame(render); } };
-    addEventListener('scroll', () => { sy = scrollY; queue(); }, { passive: true });
-    render();
-
-    if (reduce || !fine) return;
-
-    // Hero mouse depth
-    document.querySelector('.hero').addEventListener('mousemove', e => {
-      const r = stage.getBoundingClientRect();
-      mx = (e.clientX - r.left) / r.width - .5; my = (e.clientY - r.top) / r.height - .5; queue();
-    });
-
-    // Card tilt
-    document.querySelectorAll('.tilt').forEach(el => {
-      el.addEventListener('mousemove', e => {
-        const r = el.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-        el.style.transform = `rotateY(${x * 12}deg) rotateX(${-y * 10}deg)`;
-      });
-      el.addEventListener('mouseleave', () => el.style.transform = '');
-    });
-  })();
-</script>
 </body>
 </html>
