@@ -124,6 +124,23 @@ input,select,textarea{width:100%;padding:14px;border-radius:12px;border:1px soli
 form .btn{border:0;cursor:pointer;font-size:1rem}
 #msg{color:var(--green);font-weight:700}
 
+.order{display:inline-block;margin-top:16px;padding:9px 20px;border-radius:30px;background:#25D366;color:#fff;font-weight:800;font-size:.88rem;text-decoration:none}
+.order:hover{filter:brightness(1.1)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:s}
+.step{background:var(--surface);border-radius:18px;padding:28px 22px;border-top:4px solid var(--gold)}
+.step span{display:inline-flex;width:42px;height:42px;border-radius:50%;background:var(--maroon);color:var(--goldl);font-family:Cinzel,serif;font-weight:700;align-items:center;justify-content:center;margin-bottom:12px}
+.step h3{color:var(--wine);margin-bottom:6px}
+@media (prefers-color-scheme:dark){.step h3{color:var(--goldl)}}
+.step p{color:var(--muted);font-size:.95rem}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+.featured.reveal.in{transform:scale(1.06)}
+@media (max-width:900px){.featured.reveal.in{transform:none}}
+header{transition:height .3s}
+header.small .nav{height:60px}
+.nav{transition:height .3s}
+@media (max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
 footer{background:#2a0608;color:#d9c7b0;padding:40px 0 30px;text-align:center;font-size:.9rem}
 footer img{width:140px;margin:0 auto 14px}
 .wa{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));width:58px;height:58px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(0,0,0,.3);z-index:60}
@@ -150,6 +167,7 @@ footer img{width:140px;margin:0 auto 14px}
   <nav><ul id="menu">
    <li><a href="#rice">Basmati Rice</a></li>
    <li><a href="#products">Daal, Spices & Ghee</a></li>
+   <li><a href="#cook">Cooking Tips</a></li>
    <li><a href="#about">About</a></li>
    <li><a href="#contact">Contact</a></li>
   </ul></nav>
@@ -193,9 +211,9 @@ footer img{width:140px;margin:0 auto 14px}
  <div class="wrap">
   <div class="head"><h2>The Pure Zafarani rice range</h2><p>Three grades of 1121 Basmati – one for every kitchen, from daily meals to wedding biryani.</p></div>
   <div class="rice">
-   <article class="rcard y"><img src="images/yellow_bag.png" alt="Pure Zafarani 1121 Sella Basmati Rice yellow bag"><span class="tag">Sella</span><h3>1121 Sella Basmati</h3><p>Parboiled golden grains that stay separate and fluffy – ideal for biryani, pulao and catering.</p><div class="sizes"><span>5 kg</span><span>10 kg</span><span>25 kg</span></div></article>
-   <article class="rcard s featured"><span class="ribbon">Our signature rice</span><img src="images/silver_bag.png" alt="Pure Zafarani Platinum Basmati Rice silver bag"><span class="tag">Platinum</span><h3>Platinum Basmati Rice</h3><p>Our top grade – carefully aged, hand-selected 1121 grains for biryani, pulao and special occasions.</p><div class="sizes"><span>5 kg</span><span>10 kg</span><span>25 kg</span></div></article>
-   <article class="rcard r"><img src="images/red_bag.png" alt="Pure Zafarani 1121 Steam Rice Everyday red bag"><span class="tag">Everyday</span><h3>1121 Steam Rice</h3><p>Long, aromatic steamed grains at a great price for daily family cooking.</p><div class="sizes"><span>5 kg</span><span>10 kg</span><span>25 kg</span></div></article>
+   <article class="rcard y"><img src="images/yellow_bag.png" alt="Pure Zafarani 1121 Sella Basmati Rice yellow bag"><span class="tag">Sella</span><h3>1121 Sella Basmati</h3><p>Parboiled golden grains that stay separate and fluffy – ideal for biryani, pulao and catering.</p><div class="sizes"><span>5 kg</span><span>10 kg</span><span>25 kg</span></div><a class="order" href="#" data-p="1121 Sella Basmati">Order on WhatsApp</a></article>
+   <article class="rcard s featured"><span class="ribbon">Our signature rice</span><img src="images/silver_bag.png" alt="Pure Zafarani Platinum Basmati Rice silver bag"><span class="tag">Platinum</span><h3>Platinum Basmati Rice</h3><p>Our top grade – carefully aged, hand-selected 1121 grains for biryani, pulao and special occasions.</p><div class="sizes"><span>5 kg</span><span>10 kg</span><span>25 kg</span></div><a class="order" href="#" data-p="Platinum Basmati Rice">Order on WhatsApp</a></article>
+   <article class="rcard r"><img src="images/red_bag.png" alt="Pure Zafarani 1121 Steam Rice Everyday red bag"><span class="tag">Everyday</span><h3>1121 Steam Rice</h3><p>Long, aromatic steamed grains at a great price for daily family cooking.</p><div class="sizes"><span>5 kg</span><span>10 kg</span><span>25 kg</span></div><a class="order" href="#" data-p="1121 Steam Rice">Order on WhatsApp</a></article>
   </div>
  </div>
 </section>
@@ -204,9 +222,21 @@ footer img{width:140px;margin:0 auto 14px}
  <div class="wrap">
   <div class="head"><h2>More from Pure Zafarani</h2><p>The same promise of purity, now across your whole kitchen.</p></div>
   <div class="more">
-   <article class="mcard"><div class="pic"><img src="images/beans.png" alt="Pure Zafarani premium quality daalain 25 kg bag"></div><div class="txt"><h3>Premium Daal (دالیں)</h3><p>Chana, masoor, moong, mash, lobia and rajma – cleaned, sorted and packed in 25 kg bags.</p></div></article>
-   <article class="mcard"><div class="pic cover"><img src="images/masalay.jpeg" alt="Pure Zafarani pure natural spices carton"></div><div class="txt"><h3>Pure Natural Spices</h3><p>Zeera, dar cheeni, elaichi, laung, kali mirch, jaifal, javitri and tez patta – whole and aromatic.</p></div></article>
-   <article class="mcard"><div class="pic"><img src="images/ghee.png" alt="Pure Zafarani Khalis Desi Ghee tin"></div><div class="txt"><h3>Khalis Desi Ghee</h3><p>A legacy of purity – rich, traditional desi ghee for parathas, halwa and everyday tarka.</p></div></article>
+   <article class="mcard"><div class="pic"><img src="images/beans.png" alt="Pure Zafarani premium quality daalain 25 kg bag"></div><div class="txt"><h3>Premium Daal (دالیں)</h3><p>Chana, masoor, moong, mash, lobia and rajma – cleaned, sorted and packed in 25 kg bags.</p></div><a class="order" href="#" data-p="Premium Daal (دالیں)">Order on WhatsApp</a></article>
+   <article class="mcard"><div class="pic cover"><img src="images/masalay.jpeg" alt="Pure Zafarani pure natural spices carton"></div><div class="txt"><h3>Pure Natural Spices</h3><p>Zeera, dar cheeni, elaichi, laung, kali mirch, jaifal, javitri and tez patta – whole and aromatic.</p></div><a class="order" href="#" data-p="Pure Natural Spices">Order on WhatsApp</a></article>
+   <article class="mcard"><div class="pic"><img src="images/ghee.png" alt="Pure Zafarani Khalis Desi Ghee tin"></div><div class="txt"><h3>Khalis Desi Ghee</h3><p>A legacy of purity – rich, traditional desi ghee for parathas, halwa and everyday tarka.</p></div><a class="order" href="#" data-p="Khalis Desi Ghee">Order on WhatsApp</a></article>
+  </div>
+ </div>
+</section>
+
+<section id="cook">
+ <div class="wrap">
+  <div class="head"><h2>Cook perfect basmati every time</h2><p>Four simple steps for long, separate, fragrant grains.</p></div>
+  <div class="steps">
+   <div class="step"><span>1</span><h3>Rinse</h3><p>Wash the rice gently 2–3 times until the water runs almost clear.</p></div>
+   <div class="step"><span>2</span><h3>Soak</h3><p>Soak for 30 minutes so the grains grow long without breaking.</p></div>
+   <div class="step"><span>3</span><h3>Boil</h3><p>Cook in plenty of salted boiling water until 80–90% done, then drain.</p></div>
+   <div class="step"><span>4</span><h3>Dum</h3><p>Cover tightly and steam on low heat for 10–15 minutes. Fluff and serve.</p></div>
   </div>
  </div>
 </section>
@@ -245,12 +275,12 @@ footer img{width:140px;margin:0 auto 14px}
     <div><b>Address</b>Lahore, Punjab, Pakistan</div>
     <div><b>Hours</b>Monday to Saturday, 9 am – 8 pm</div>
    </div>
-   <form onsubmit="event.preventDefault();document.getElementById('msg').textContent='Thank you! We’ll contact you shortly.';this.reset()">
-    <input required placeholder="Your name" aria-label="Your name">
-    <input required type="tel" placeholder="Phone number" aria-label="Phone number">
-    <select aria-label="Product"><option>1121 Sella Basmati</option><option>1121 Steam – Everyday</option><option selected>Platinum Basmati Rice</option><option>Daal</option><option>Spices</option><option>Desi Ghee</option></select>
-    <textarea rows="4" placeholder="Quantity and city" aria-label="Message"></textarea>
-    <button class="btn btn-gold">Send enquiry</button>
+   <form id="orderForm">
+    <input id="fName" required placeholder="Your name" aria-label="Your name">
+    <input id="fPhone" required type="tel" placeholder="Phone number" aria-label="Phone number">
+    <select id="fProd" aria-label="Product"><option>1121 Sella Basmati</option><option>1121 Steam – Everyday</option><option selected>Platinum Basmati Rice</option><option>Daal</option><option>Spices</option><option>Desi Ghee</option></select>
+    <textarea id="fMsg" rows="4" placeholder="Quantity and city" aria-label="Message"></textarea>
+    <button class="btn btn-gold">Send enquiry on WhatsApp</button>
     <p id="msg" role="status"></p>
    </form>
   </div>
@@ -279,6 +309,21 @@ footer img{width:140px;margin:0 auto 14px}
  document.getElementById('prev').onclick=function(){go(i-1);play()};
  st.onmouseenter=stop;st.onmouseleave=play;
  go(0);play();
+})();
+</script>
+<script>
+(function(){
+ var WA='923000000000';
+ function wa(t){window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(t),'_blank')}
+ document.querySelectorAll('.order').forEach(function(a){a.onclick=function(e){e.preventDefault();
+  wa('Assalam o Alaikum! I want to order Pure Zafarani '+a.dataset.p+'. Please share price and availability.')}});
+ document.getElementById('orderForm').onsubmit=function(e){e.preventDefault();var g=function(i){return document.getElementById(i).value};
+  wa('Assalam o Alaikum! New enquiry\nName: '+g('fName')+'\nPhone: '+g('fPhone')+'\nProduct: '+g('fProd')+'\nDetails: '+g('fMsg'));
+  document.getElementById('msg').textContent='Opening WhatsApp… we’ll reply shortly.';};
+ var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.15}):null;
+ document.querySelectorAll('.head,.rcard,.mcard,.step,.why>*,.dealer,.contact>*').forEach(function(el,k){
+  if(!io)return;el.classList.add('reveal');el.style.transitionDelay=(k%4)*.1+'s';io.observe(el)});
+ var h=document.querySelector('header');addEventListener('scroll',function(){h.classList.toggle('small',scrollY>40)},{passive:true});
 })();
 </script>
 </body>
