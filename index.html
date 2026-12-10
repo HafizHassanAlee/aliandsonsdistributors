@@ -39,17 +39,27 @@ nav a:hover{color:var(--goldl)}
 /* Hero */
 .hero{background:radial-gradient(circle at 70% 40%,#8f2027 0,var(--maroon) 55%,#3a080c 100%);color:#fff;overflow:hidden;position:relative}
 .hero::before{content:"";position:absolute;inset:0;opacity:.08;background-image:repeating-linear-gradient(45deg,var(--goldl) 0 1px,transparent 1px 22px),repeating-linear-gradient(-45deg,var(--goldl) 0 1px,transparent 1px 22px)}
-.hero .wrap{display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:30px;padding-top:70px;padding-bottom:70px;position:relative}
+.hero .wrap{display:grid;grid-template-columns:.9fr 1.2fr;align-items:center;gap:30px;padding-top:70px;padding-bottom:70px;position:relative}
 .hero .mills{width:230px;margin-bottom:22px;filter:drop-shadow(0 8px 20px rgba(0,0,0,.4))}
 .hero h1{font-size:clamp(2.1rem,4.6vw,3.6rem);color:var(--goldl);margin-bottom:18px}
 .hero p{font-size:1.1rem;color:#f1e2cf;max-width:520px;margin-bottom:30px}
 .hero .cta{display:flex;gap:14px;flex-wrap:wrap}
-.bags{position:relative;height:500px}
-.bags img{position:absolute;width:56%;bottom:0;filter:drop-shadow(0 25px 30px rgba(0,0,0,.5));transition:transform .4s}
-.bags .b1{left:0;transform:rotate(-9deg) scale(.9)}
-.bags .b3{right:0;transform:rotate(9deg) scale(.9)}
-.bags .b2{left:22%;z-index:2}
-.bags:hover .b2{transform:translateY(-10px)}
+.stage{position:relative;height:560px;--off:235px;--side:.66}
+.slide{position:absolute;left:50%;bottom:70px;height:var(--h,450px);aspect-ratio:var(--ar);overflow:hidden;transform:translateX(-50%) scale(.4);opacity:0;z-index:0;transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .8s,filter .8s;filter:drop-shadow(0 25px 30px rgba(0,0,0,.5))}
+.slide img{position:absolute;max-width:none;width:var(--w);left:var(--l);top:var(--t)}
+.slide.photo{border-radius:18px;border:3px solid var(--gold)}
+.slide.photo img{width:100%;height:100%;left:0;top:0;object-fit:cover}
+.slide.center{transform:translateX(-50%) scale(1);opacity:1;z-index:3}
+.slide.left{transform:translateX(calc(-50% - var(--off))) scale(var(--side));opacity:.75;z-index:2;filter:drop-shadow(0 20px 25px rgba(0,0,0,.5)) brightness(.8)}
+.slide.right{transform:translateX(calc(-50% + var(--off))) scale(var(--side));opacity:.75;z-index:2;filter:drop-shadow(0 20px 25px rgba(0,0,0,.5)) brightness(.8)}
+.caption{position:absolute;left:0;right:0;bottom:0;text-align:center;z-index:4}
+.caption b{font-family:Cinzel,serif;font-size:1.3rem;color:var(--goldl);display:block}
+.ctrl{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:6px}
+.ctrl button{background:none;border:2px solid var(--gold);color:#fff;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:1rem}
+.ctrl button:hover{background:var(--gold);color:var(--maroon)}
+.dots{display:flex;gap:6px}
+.dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.35);cursor:pointer}
+.dots i.on{background:var(--goldl);width:24px;border-radius:5px}
 .urdu{font-family:"Noto Nastaliq Urdu",serif;color:var(--goldl);font-size:1.2rem;margin-bottom:8px;direction:rtl}
 
 /* Trust strip */
@@ -73,6 +83,9 @@ section{padding:90px 0}
 .y{background:linear-gradient(160deg,#d9b21c,#9a7a0e)}
 .r{background:linear-gradient(160deg,#b3141c,#5A0F14)}
 .s{background:linear-gradient(160deg,#9aa0a8,#454b53)}
+.rice{align-items:center}
+.featured{transform:scale(1.06);z-index:2;border:3px solid var(--goldl);box-shadow:0 20px 40px rgba(0,0,0,.25);padding-top:44px}
+.ribbon{position:absolute;top:0;left:0;right:0;background:var(--gold);color:var(--maroon);font-weight:800;font-size:.85rem;padding:7px}
 .sizes{margin-top:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .sizes span{border:1px solid rgba(255,255,255,.6);border-radius:14px;padding:2px 10px;font-size:.78rem}
 
@@ -120,8 +133,10 @@ footer img{width:140px;margin:0 auto 14px}
  nav ul.open{display:flex}
  .menu{display:block}
  .hero .wrap,.why,.contact{grid-template-columns:1fr}
- .bags{height:380px}
- .rice,.more{grid-template-columns:1fr}
+ .stage{height:440px;--off:120px;--side:.6}
+ .slide{height:calc(var(--h,450px)*.72)}
+  .rice,.more{grid-template-columns:1fr}
+ .featured{transform:none;order:-1}
  .nav .btn{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -156,10 +171,16 @@ footer img{width:140px;margin:0 auto 14px}
     <a href="#contact" class="btn btn-line">Get bulk prices</a>
    </div>
   </div>
-  <div class="bags" aria-hidden="true">
-   <img class="b1" src="images/yellow_bag.png" alt="">
-   <img class="b3" src="images/silver_bag.png" alt="">
-   <img class="b2" src="images/red_bag.png" alt="">
+  <div class="stage" id="stage" aria-roledescription="carousel" aria-label="Pure Zafarani products">
+   <div class="slide" style="--ar:.649;--w:262.9%;--l:-80.2%;--t:-27.6%" data-name="Platinum Basmati Rice"><img src="images/silver_bag.png" alt="Platinum Basmati Rice"></div>
+   <div class="slide" style="--ar:.649;--w:262.9%;--l:-80.2%;--t:-27.6%" data-name="1121 Steam Rice – Everyday"><img src="images/red_bag.png" alt="1121 Steam Rice Everyday"></div>
+   <div class="slide" style="--ar:.649;--w:262.9%;--l:-80.2%;--t:-27.6%" data-name="1121 Sella Basmati Rice"><img src="images/yellow_bag.png" alt="1121 Sella Basmati Rice"></div>
+   <div class="slide" style="--ar:.641;--w:266.4%;--l:-82.1%;--t:-27.8%" data-name="Premium Daal"><img src="images/beans.png" alt="Premium Daal"></div>
+   <div class="slide" style="--ar:.667;--w:250.8%;--l:-74.5%;--t:-26.3%;--h:400px" data-name="Khalis Desi Ghee"><img src="images/ghee.png" alt="Khalis Desi Ghee"></div>
+   <div class="slide photo" style="--ar:1.5;--h:290px" data-name="Pure Natural Spices"><img src="images/masalay.jpeg" alt="Pure Natural Spices"></div>
+   <div class="caption"><b id="cap">Platinum Basmati Rice</b>
+    <div class="ctrl"><button id="prev" aria-label="Previous product">‹</button><div class="dots" id="dots"></div><button id="next" aria-label="Next product">›</button></div>
+   </div>
   </div>
  </div>
 </section>
@@ -173,8 +194,8 @@ footer img{width:140px;margin:0 auto 14px}
   <div class="head"><h2>The Pure Zafarani rice range</h2><p>Three grades of 1121 Basmati – one for every kitchen, from daily meals to wedding biryani.</p></div>
   <div class="rice">
    <article class="rcard y"><img src="images/yellow_bag.png" alt="Pure Zafarani 1121 Sella Basmati Rice yellow bag"><span class="tag">Sella</span><h3>1121 Sella Basmati</h3><p>Parboiled golden grains that stay separate and fluffy – ideal for biryani, pulao and catering.</p><div class="sizes"><span>5 kg</span><span>10 kg</span><span>25 kg</span></div></article>
+   <article class="rcard s featured"><span class="ribbon">Our signature rice</span><img src="images/silver_bag.png" alt="Pure Zafarani Platinum Basmati Rice silver bag"><span class="tag">Platinum</span><h3>Platinum Basmati Rice</h3><p>Our top grade – carefully aged, hand-selected 1121 grains for biryani, pulao and special occasions.</p><div class="sizes"><span>5 kg</span><span>10 kg</span><span>25 kg</span></div></article>
    <article class="rcard r"><img src="images/red_bag.png" alt="Pure Zafarani 1121 Steam Rice Everyday red bag"><span class="tag">Everyday</span><h3>1121 Steam Rice</h3><p>Long, aromatic steamed grains at a great price for daily family cooking.</p><div class="sizes"><span>5 kg</span><span>10 kg</span><span>25 kg</span></div></article>
-   <article class="rcard s"><img src="images/silver_bag.png" alt="Pure Zafarani 1121 Steam Rice Platinum silver bag"><span class="tag">Platinum</span><h3>1121 Steam Rice</h3><p>Our top grade – carefully aged, hand-selected grains for special occasions.</p><div class="sizes"><span>5 kg</span><span>10 kg</span><span>25 kg</span></div></article>
   </div>
  </div>
 </section>
@@ -227,7 +248,7 @@ footer img{width:140px;margin:0 auto 14px}
    <form onsubmit="event.preventDefault();document.getElementById('msg').textContent='Thank you! We’ll contact you shortly.';this.reset()">
     <input required placeholder="Your name" aria-label="Your name">
     <input required type="tel" placeholder="Phone number" aria-label="Phone number">
-    <select aria-label="Product"><option>1121 Sella Basmati</option><option>1121 Steam – Everyday</option><option>1121 Steam – Platinum</option><option>Daal</option><option>Spices</option><option>Desi Ghee</option></select>
+    <select aria-label="Product"><option>1121 Sella Basmati</option><option>1121 Steam – Everyday</option><option selected>Platinum Basmati Rice</option><option>Daal</option><option>Spices</option><option>Desi Ghee</option></select>
     <textarea rows="4" placeholder="Quantity and city" aria-label="Message"></textarea>
     <button class="btn btn-gold">Send enquiry</button>
     <p id="msg" role="status"></p>
@@ -244,5 +265,21 @@ footer img{width:140px;margin:0 auto 14px}
 
 <a class="wa" href="https://wa.me/923000000000" aria-label="Chat on WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.2.1.7-.1 1.3z"/></svg></a>
 
+<script>
+(function(){
+ var st=document.getElementById('stage'),sl=[].slice.call(st.querySelectorAll('.slide')),n=sl.length,i=0,t,
+ dots=document.getElementById('dots'),cap=document.getElementById('cap');
+ sl.forEach(function(_,k){var d=document.createElement('i');d.onclick=function(){go(k)};dots.appendChild(d)});
+ function go(k){i=(k+n)%n;sl.forEach(function(e,k2){e.className=e.className.replace(/ ?(center|left|right)/g,'');
+  if(k2===i)e.className+=' center';else if(k2===(i-1+n)%n)e.className+=' left';else if(k2===(i+1)%n)e.className+=' right';});
+  [].forEach.call(dots.children,function(d,k2){d.className=k2===i?'on':''});cap.textContent=sl[i].dataset.name;}
+ function play(){stop();if(!matchMedia('(prefers-reduced-motion: reduce)').matches)t=setInterval(function(){go(i+1)},3500)}
+ function stop(){clearInterval(t)}
+ document.getElementById('next').onclick=function(){go(i+1);play()};
+ document.getElementById('prev').onclick=function(){go(i-1);play()};
+ st.onmouseenter=stop;st.onmouseleave=play;
+ go(0);play();
+})();
+</script>
 </body>
 </html>
