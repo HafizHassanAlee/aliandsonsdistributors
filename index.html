@@ -45,6 +45,7 @@ nav a:hover{color:var(--goldl)}
 .hero p{font-size:1.1rem;color:#f1e2cf;max-width:520px;margin-bottom:30px}
 .hero .cta{display:flex;gap:14px;flex-wrap:wrap}
 .stage{position:relative;height:560px;--off:235px;--side:.66}
+@media (min-width:901px){.stage{transform:translate(40px,-40px)}}
 .slide{position:absolute;left:50%;bottom:70px;height:var(--h,450px);aspect-ratio:var(--ar);overflow:hidden;transform:translateX(-50%) scale(.4);opacity:0;z-index:0;transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .8s,filter .8s;filter:drop-shadow(0 25px 30px rgba(0,0,0,.5))}
 .slide img{position:absolute;max-width:none;width:var(--w);left:var(--l);top:var(--t)}
 .slide.photo{border-radius:18px;border:3px solid var(--gold)}
